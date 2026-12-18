@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Prático USB, Firmware &amp; eMMC — Smart TVs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 48px; }
+    .topbar { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #fff; padding: 20px; border-bottom: 3px solid #38bdf8; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(125, 211, 252, 0.45); color: #bae6fd; font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 9999px; margin-bottom: 8px; text-transform: uppercase; }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 900; margin-bottom: 4px; }
+    .sub { color: #cbd5e1; font-size: 0.92rem; }
+    .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); margin-top: 20px; }
+    .card h2 { font-size: 1.08rem; font-weight: 900; margin-bottom: 10px; }
+    .brand-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+    .brand-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+    .brand-box h3 { font-size: 1rem; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+    code { background: #eff6ff; color: #1d4ed8; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.84em; }
+    .flow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .flow-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; }
+    .flow-box strong { display: block; margin-bottom: 6px; font-size: 0.92rem; }
+    .isp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .isp-pill { background: #0f172a; color: #fff; border-radius: 10px; padding: 12px; }
+    .isp-pill strong { color: #38bdf8; display: block; font-size: 0.84rem; margin-bottom: 3px; }
+    .isp-pill span { font-size: 0.8rem; color: #cbd5e1; }
+    .tip { background: var(--amber-soft); border: 1px solid #fde68a; color: #78350f; border-radius: 12px; padding: 14px; font-size: 0.88rem; margin-top: 14px; }
+    @media (max-width: 760px) { .brand-grid, .flow-grid, .isp-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <span class="badge">Order Bump #2 • Software, USB &amp; eMMC</span>
+      <h1>Guia Prático de Atualização USB &amp; Diagnóstico de eMMC / NAND</h1>
+      <p class="sub">Resolva TVs travadas no logo, em bootloop ou com aplicativos falhando usando pendrive de recuperação ou identificando desgaste de memória eMMC.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. Regras de Ouro do Pendrive de Recuperação (Sem Errar)</h2>
+      <div class="flow-grid">
+        <div class="flow-box">
+          <strong>1. Pendrive ideal (4GB a 16GB)</strong>
+          <p style="font-size:0.84rem;color:var(--muted);">Pendrives de 64GB+ ou USB 3.0 às vezes não são lidos no boot da TV. Prefira pendrive USB 2.0 formatado em <code>FAT32</code> (padrão de fábrica).</p>
+        </div>
+        <div class="flow-box">
+          <strong>2. Arquivo solto na raiz</strong>
+          <p style="font-size:0.84rem;color:var(--muted);">Descompacte o <code>.zip</code> ou <code>.rar</code> no computador e coloque o arquivo <code>.pkg</code> / <code>.bin</code> / <code>.img</code> direto na raiz do pendrive (sem pastas, salvo quando a Samsung cria a pasta oficial).</p>
+        </div>
+        <div class="flow-box">
+          <strong>3. Nunca tire da tomada</strong>
+          <p style="font-size:0.84rem;color:var(--muted);">Durante a barra de progresso de gravação, nunca desligue a TV da tomada para não corromper o bootloader da eMMC.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Procedimento de Atualização Forçada por Marca</h2>
+      <div class="brand-grid">
+        <div class="brand-box">
+          <h3>TCL / Semp (Android &amp; Google TV)</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">
+            <strong>Arquivo típico:</strong> <code>Update.img</code> ou <code>V8-...-IMG.pkg</code><br/>
+            <strong>Como forçar:</strong> Desligue da tomada, plugue o pendrive na porta USB (geralmente USB 2.0), segure o botão <strong>POWER físico da TV</strong> e coloque na tomada mantendo pressionado por 6–10 segundos até o LED piscar rápido e aparecer a tela de atualização.
+          </p>
+        </div>
+        <div class="brand-box">
+          <h3>Philco / Britânia / AOC / Multilaser</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">
+            <strong>Arquivo típico:</strong> <code>install.img</code> ou <code>allupgrade_...bin</code><br/>
+            <strong>Como forçar:</strong> Sempre confira o <strong>número de série / versão (A, B, C)</strong> na etiqueta traseira antes de baixar! Com pendrive FAT32 inserido, ligue na tomada segurando POWER (ou botão VOL-) até iniciar o carregamento.
+          </p>
+        </div>
+        <div class="brand-box">
+          <h3>Samsung (Tizen)</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">
+            <strong>Arquivo típico:</strong> Pasta <code>T-XXXX...</code> extraída pelo executável oficial da Samsung.<br/>
+            <strong>Como atualizar:</strong> Menu → Suporte → Atualização de Software → Atualizar Agora (via USB). Em casos de bootloop Samsung, desconecte primeiro o flat do display para confirmar que não é curto de tela!
+          </p>
+        </div>
+        <div class="brand-box">
+          <h3>LG (WebOS / NetCast)</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">
+            <strong>Arquivo típico:</strong> Pasta <code>LG_DTV</code> contendo o arquivo <code>.epk</code>.<br/>
+            <strong>Como atualizar:</strong> Crie uma pasta chamada exatamente <code>LG_DTV</code> na raiz do pendrive e coloque o <code>.epk</code> dentro. Ao conectar na TV ligada, ela reconhece automaticamente a nova versão.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Software vs eMMC Queimada (Pinagem ISP de Referência)</h2>
+      <p style="font-size:0.86rem;color:var(--muted);">Quando a atualização via pendrive não começa, trava em 20% ou a TV perde a configuração toda vez que sai da tomada, a memória eMMC atingiu fim de vida útil.</p>
+
+      <div class="isp-grid">
+        <div class="isp-pill"><strong>VCC (3.3V) &amp; VCCQ (1.8V)</strong><span>Alimentação da memória eMMC — confira se os reguladores da Main Board não estão em curto antes de gravar.</span></div>
+        <div class="isp-pill"><strong>CLK / CMD / DAT0</strong><span>3 linhas principais usadas na gravação ISP (1-bit mode) com gravador RT809H, UFPI ou Medusa sem remover o chip BGA.</span></div>
+        <div class="isp-pill"><strong>GND (Referência)</strong><span>Sempre solde o fio GND do gravador bem curto próximo ao terra da placa para evitar erros de CRC.</span></div>
+      </div>
+
+      <div class="tip">
+        <strong>💡 Dica de Ouro:</strong> Em TVs com placa principal <strong>TP.SK...</strong> ou <strong>TP.MS...</strong>, se o arquivo USB não carregar na primeira tentativa, troque de pendrive (de preferência com LED indicador de leitura) para ver na hora se o processador chegou a acessar os dados do USB no boot.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
